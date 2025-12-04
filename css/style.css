@@ -188,6 +188,29 @@ span {
   height: 3.5rem;
   line-height: 3.5rem;
 }
+
+.discount-info {
+  display: flex;
+  position: absolute;
+  top: 2rem;
+  left: 17.5rem;
+  border-radius: var(--border-radius-secondary);
+  background-color: var(--color-secondary);
+  height: 1.8rem;
+  overflow: hidden;
+  color: var(--text-light-color);
+}
+
+.discount-icon {
+  width: 1.6rem;
+  margin: 0.1rem;
+}
+
+.discount-description {
+  width: 10rem;
+  line-height: 1.9rem;
+}
+
 .products-title {
   font-size: var(--font-size-tertiary);
 }
