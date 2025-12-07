@@ -310,8 +310,6 @@ span {
 .receipt-container {
   display: none;
   position: absolute;
-  top: 0;
-  left: 0;
   justify-content: center;
   align-items: center;
   background-color: rgba(0, 0, 0, 0.6);
@@ -331,13 +329,15 @@ span {
 }
 
 .receipt-title,
-.receipt-products-title {
+.receipt-products-title,
+.receipt-resume-title {
   text-align: center;
 }
 
 .receipt-title,
 .receipt-products-title,
-.receipt-footer {
+.receipt-resume-title,
+.receipt-total {
   background-color: var(--color-primary);
   color: var(--text-light-color);
   font-size: var(--font-size-secondary);
@@ -345,12 +345,13 @@ span {
 
 .receipt-info-container,
 .receipt-products,
-.receipt-footer {
+.receipt-resume,
+.receipt-total  {
   padding: 0.4rem 0.8rem;
 }
 
 .receipt-products {
-  height: 20rem;
+  height: 15rem;
   overflow: scroll;
   overflow-x: hidden;
   scrollbar-color: var(--color-secondary) #00000000;
@@ -358,11 +359,13 @@ span {
 
 .receipt-info,
 .receipt-product,
-.receipt-footer {
+.receipt-resume-item,
+.receipt-total {
   display: flex;
   justify-content: space-between;
 }
 
-.receipt-products-title {
+.receipt-products-title,
+.receipt-resume-title{
   padding: 0.4rem 0;
 }
