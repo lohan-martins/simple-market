@@ -1,7 +1,16 @@
 /* -- Mercado -- */
 const containerProducts = document.querySelector(".js-products");
 const containerShoppingCart = document.querySelector(".js-items");
-const totalValueElem = document.querySelector(".js-value");
+
+const subtotalValueElem = document.querySelector(".js-subtotal");
+const discountValueElem = document.querySelector(".js-discount");
+const totalValueElem = document.querySelector(".js-total");
+
+/* ADD */
+const receiptSubtotal = document.querySelector(".js-receipt-subtotal");
+const receiptDiscount = document.querySelector(".js-receipt-discount");
+const receiptTotal = document.querySelector(".js-receipt-total");
+/* --- */
 
 const marketProducts = {
   Apple: { name: "Maçã", price: 4.5, src: "./images/market-products/apple.png" },
@@ -74,8 +83,9 @@ const INCREASE = "increase";
 const DECREASE = "decrease";
 
 const shoppingCart = new Map();
+const discountRate = 0.10;
 
-let totalValue = 0;
+let subtotalValue = 0;
 
 function addItemToShoppingCart(productName, price) {
   let item;
@@ -90,7 +100,7 @@ function addItemToShoppingCart(productName, price) {
     setCartItem(productName, item);
     addItemToCartDisplay(itemElem);
   }
-  processTotalValueUpdate(item, INCREASE);
+  processTotals(item, INCREASE);
 }
 
 function processQuantityUpdate(name, item, operation) {
@@ -149,51 +159,93 @@ function handleClickRemoveBtn(productName) {
 
 function decreaseProduct(productName, item) {
   processQuantityUpdate(productName, item, DECREASE);
-  processTotalValueUpdate(item, DECREASE);
+  processTotals(item, DECREASE);
 }
 
 function removeItem(productName, item) {
   const { itemElem } = item;
 
-  processTotalValueUpdate(item, DECREASE);
+  processTotals(item, DECREASE);
 
   itemElem.remove();
   shoppingCart.delete(productName);
 }
 
-function processTotalValueUpdate(item, operation) {
-  const total = calculateTotalValue(operation, item.price);
+function processTotals (item, operation) {
+  const subtotal = processSubtotalValue (item, operation);
+  const discount = processDiscountValue(subtotal);
 
-  setTotalValue(total);
+  processTotalValue(subtotal, discount);
+}
+
+function processSubtotalValue (item, operation) {
+  const subtotal = calculateSubtotalValue(operation, item.price);
+
+  setSubtotalValue(subtotal);
+  updateSubtotalValueDisplay(subtotal);
+
+  return subtotal;
+}
+
+function calculateSubtotalValue(operation, value) {
+  const subtotal = getSubtotalValue();
+  const amount = Number(value);
+
+  if (operation === "increase") return subtotal + amount;
+  if (operation === "decrease") return Math.max(0, subtotal - amount);
+
+  return subtotal;
+}
+
+function getSubtotalValue() {
+  return subtotalValue;
+}
+
+function setSubtotalValue(value) {
+  subtotalValue = value;
+}
+
+function updateSubtotalValueDisplay(value) {
+  subtotalValueElem.textContent = formatCurrency(value);
+}
+
+function processDiscountValue(subtotal) {
+  if(subtotal >= 100) {
+    const discount = calculateDiscount(subtotal);
+    updateDiscountValueDisplay(discount);
+
+    return discount;
+  }
+
+  return 0;
+}
+
+function calculateDiscount(subtotal) {
+    return subtotal * discountRate;
+}
+
+function updateDiscountValueDisplay(discount) {
+  discountValueElem.textContent = formatCurrency(discount);
+}
+
+function processTotalValue(subtotal, discount) {
+  const total = calculateTotalValue(subtotal, discount);
+
   updateTotalValueDisplay(total);
+}
+
+function calculateTotalValue(subtotal, discount) {
+  return subtotal - discount;
+}
+
+function updateTotalValueDisplay(total) {
+  totalValueElem.textContent = formatCurrency(total);
 }
 
 function addItemToCartDisplay(itemElem) {
   containerShoppingCart.appendChild(itemElem);
 }
 
-function calculateTotalValue(operation, value) {
-  const total = getTotalValue();
-  const amount = Number(value);
-
-  if (operation === "increase") return total + amount;
-  if (operation === "decrease") return Math.max(0, total - amount);
-
-  return total;
-}
-
-function getTotalValue() {
-  return totalValue;
-}
-
-function setTotalValue(value) {
-  totalValue = value;
-}
-
-function updateTotalValueDisplay(value) {
-  if (!totalValueElem) return;
-  totalValueElem.textContent = formatCurrency(value);
-}
 
 function formatCurrency(value) {
   return value.toLocaleString("pt-BR", {
