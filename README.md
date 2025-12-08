@@ -1,7 +1,7 @@
 # Simple-Market
 
 Este projeto foi desenvolvido com base em um desafio proposto pela Incantare Studios, com o objetivo de aprimorar habilidades de programação Front-End.
-Ele consiste em um mercado de compras simples, onde o usuário pode visualizar os produtos disponíveis, selecioná-los e finalizar a compra. Ao concluir o processo, é exibido um recibo detalhado com os itens adquiridos.
+Ele consiste em um mercado de compras simples, onde o usuário pode visualizar os produtos disponíveis, selecioná-los e finalizar a compra. O sistema aplica automaticamente um desconto quando o valor mínimo é atingida. Ao concluir o processo, é exibido um recibo detalhado com os itens adquiridos, além de um resumo completo dos totais da compra.
 
 <br>
 
@@ -56,6 +56,7 @@ simple-market/
   ├── css/
   │    └── style.css
   ├── images/
+  │    └── icons/
   │    └── market-products/
   │    └── readme/
   ├── js/
@@ -72,11 +73,13 @@ simple-market/
 
 ### Fontes
 #### Google fonts:
+- **Agbalumo:** https://fonts.google.com/specimen/Agbalumo
 - **Poppins:** https://fonts.google.com/specimen/Poppins
 
 ### Imagens:
 
 #### Flaticon
+- **Ícone de desconto:** <a href="https://www.flaticon.com/br/icones-gratis/desconto" title="desconto ícones">Desconto ícones criados por SeyfDesigner - Flaticon</a>
 - **Açúcar:** <a href="https://www.flaticon.com/br/icones-gratis/acucar" title="açúcar ícones">Açúcar ícones criados por juicy_fish - Flaticon</a>
 - **Água:** <a href="https://www.flaticon.com/br/icones-gratis/garrafa" title="garrafa ícones">Garrafa ícones criados por Freepik - Flaticon</a>
 - **Arroz:** <a href="https://www.flaticon.com/br/icones-gratis/arroz" title="arroz ícones">Arroz ícones criados por Freepik - Flaticon</a>
