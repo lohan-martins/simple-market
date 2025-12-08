@@ -18,7 +18,11 @@ const marketProducts = {
   beans: { name: "Feijão", price: 8.0, src: "./images/market-products/beans.png" },
   beer: { name: "Cerveja", price: 6.5, src: "./images/market-products/beer.png" },
   cauliflower: { name: "Couve-Flor", price: 5.0, src: "./images/market-products/cauliflower.png" },
-  "coffee-cup": { name: "Xícara de café", price: 7.0, src: "./images/market-products/coffee-cup.png" },
+  "coffee-cup": {
+    name: "Xícara de café",
+    price: 7.0,
+    src: "./images/market-products/coffee-cup.png",
+  },
   grapes: { name: "Uvas", price: 6.5, src: "./images/market-products/grapes.png" },
   lemon: { name: "Limão", price: 1.5, src: "./images/market-products/lemon.png" },
   mango: { name: "Manga", price: 4.0, src: "./images/market-products/mango.png" },
@@ -28,7 +32,11 @@ const marketProducts = {
   pasta: { name: "Massa", price: 4.5, src: "./images/market-products/pasta.png" },
   pear: { name: "Pera", price: 5.0, src: "./images/market-products/pear.png" },
   rice: { name: "Arroz", price: 6.0, src: "./images/market-products/rice.png" },
-  "soft-drink": { name: "Refrigerante", price: 6.0, src: "./images/market-products/soft-drink.png" },
+  "soft-drink": {
+    name: "Refrigerante",
+    price: 6.0,
+    src: "./images/market-products/soft-drink.png",
+  },
   strawberry: { name: "Morango", price: 7.5, src: "./images/market-products/strawberry.png" },
   sugar: { name: "Açúcar", price: 4.0, src: "./images/market-products/sugar.png" },
   water: { name: "Água", price: 2.0, src: "./images/market-products/water.png" },
@@ -83,7 +91,7 @@ const INCREASE = "increase";
 const DECREASE = "decrease";
 
 const shoppingCart = new Map();
-const discountRate = 0.10;
+const discountRate = 0.1;
 
 let subtotalValue = 0;
 
@@ -171,14 +179,14 @@ function removeItem(productName, item) {
   shoppingCart.delete(productName);
 }
 
-function processTotals (item, operation) {
-  const subtotal = processSubtotalValue (item, operation);
+function processTotals(item, operation) {
+  const subtotal = processSubtotalValue(item, operation);
   const discount = processDiscountValue(subtotal);
 
   processTotalValue(subtotal, discount);
 }
 
-function processSubtotalValue (item, operation) {
+function processSubtotalValue(item, operation) {
   const subtotal = calculateSubtotalValue(operation, item.price);
 
   setSubtotalValue(subtotal);
@@ -210,18 +218,17 @@ function updateSubtotalValueDisplay(value) {
 }
 
 function processDiscountValue(subtotal) {
-  if(subtotal >= 100) {
-    const discount = calculateDiscount(subtotal);
-    updateDiscountValueDisplay(discount);
-
-    return discount;
+  let discount = 0;
+  if (subtotal >= 100) {
+    discount = calculateDiscount(subtotal);
   }
+  updateDiscountValueDisplay(discount);
 
-  return 0;
+  return discount;
 }
 
 function calculateDiscount(subtotal) {
-    return subtotal * discountRate;
+  return subtotal * discountRate;
 }
 
 function updateDiscountValueDisplay(discount) {
@@ -245,7 +252,6 @@ function updateTotalValueDisplay(total) {
 function addItemToCartDisplay(itemElem) {
   containerShoppingCart.appendChild(itemElem);
 }
-
 
 function formatCurrency(value) {
   return value.toLocaleString("pt-BR", {
