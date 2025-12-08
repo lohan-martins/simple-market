@@ -6,12 +6,6 @@ const subtotalValueElem = document.querySelector(".js-subtotal");
 const discountValueElem = document.querySelector(".js-discount");
 const totalValueElem = document.querySelector(".js-total");
 
-/* ADD */
-const receiptSubtotal = document.querySelector(".js-receipt-subtotal");
-const receiptDiscount = document.querySelector(".js-receipt-discount");
-const receiptTotal = document.querySelector(".js-receipt-total");
-/* --- */
-
 const marketProducts = {
   Apple: { name: "Maçã", price: 4.5, src: "./images/market-products/apple.png" },
   Banana: { name: "Banana", price: 3.2, src: "./images/market-products/banana.png" },
@@ -94,6 +88,8 @@ const shoppingCart = new Map();
 const discountRate = 0.1;
 
 let subtotalValue = 0;
+let discountValue = 0;
+let totalValue = 0;
 
 function addItemToShoppingCart(productName, price) {
   let item;
@@ -122,7 +118,7 @@ function processQuantityUpdate(name, item, operation) {
 function changeQuantityByOne(operation, quantity) {
   if (operation === "increase") return quantity + 1;
   if (operation === "decrease") return quantity - 1;
-  return quantity; // segurança, caso a operação seja inválida
+  return quantity;
 }
 
 function updateQuantityDisplay(item, quantity) {
@@ -222,6 +218,8 @@ function processDiscountValue(subtotal) {
   if (subtotal >= 100) {
     discount = calculateDiscount(subtotal);
   }
+
+  setDiscountValue(discount);
   updateDiscountValueDisplay(discount);
 
   return discount;
@@ -231,6 +229,10 @@ function calculateDiscount(subtotal) {
   return subtotal * discountRate;
 }
 
+function setDiscountValue (value) {
+  discountValue = value;
+}
+
 function updateDiscountValueDisplay(discount) {
   discountValueElem.textContent = formatCurrency(discount);
 }
@@ -238,11 +240,16 @@ function updateDiscountValueDisplay(discount) {
 function processTotalValue(subtotal, discount) {
   const total = calculateTotalValue(subtotal, discount);
 
+  setTotalValue(total);
   updateTotalValueDisplay(total);
 }
 
 function calculateTotalValue(subtotal, discount) {
   return subtotal - discount;
+}
+
+function setTotalValue(value) {
+  totalValue = value;
 }
 
 function updateTotalValueDisplay(total) {
@@ -282,6 +289,10 @@ const customerNameDisplayElem = document.querySelector(".js-customer-name");
 const dateElem = document.querySelector(".js-date");
 const receiptProductsElem = document.querySelector(".js-receipt-products");
 
+const receiptSubtotal = document.querySelector(".js-receipt-subtotal");
+const receiptDiscount = document.querySelector(".js-receipt-discount");
+const receiptTotal = document.querySelector(".js-receipt-total");
+
 function handleBuyFormSubmit(event) {
   event.preventDefault();
   processBuy();
@@ -296,7 +307,7 @@ function processBuy() {
   displayCustomerName();
   displayDate();
   renderReceiptProductList(shoppingCart);
-  renderReceiptTotal(shoppingCart);
+  renderReceiptTotals(subtotalValue, discountValue, totalValue);
 
   receiptContainerElem.style.display = "flex";
 }
@@ -346,15 +357,8 @@ function createReceiptProduct(name, { quantity, price }) {
   return container;
 }
 
-function renderReceiptTotal(cart) {
-  const receiptTotal = document.querySelector(".js-receipt-total");
-
-  let total = 0;
-
-  cart.forEach(({ quantity, price }) => {
-    total += quantity * price;
-  });
-
-  const formattedTotal = formatCurrency(total);
-  receiptTotal.textContent = formattedTotal;
+function renderReceiptTotals(subtotal, discount, total) {
+  receiptSubtotal.textContent = formatCurrency(subtotal);
+  receiptDiscount.textContent = formatCurrency(discount);
+  receiptTotal.textContent = formatCurrency(total);
 }
