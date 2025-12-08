@@ -1,7 +1,7 @@
 # Simple-Market
 
 Este projeto foi desenvolvido com base em um desafio proposto pela Incantare Studios, com o objetivo de aprimorar habilidades de programação Front-End.
-Ele consiste em um mercado de compras simples, onde o usuário pode visualizar os produtos disponíveis, selecioná-los e finalizar a compra. O sistema aplica automaticamente um desconto quando o valor mínimo é atingida. Ao concluir o processo, é exibido um recibo detalhado com os itens adquiridos, além de um resumo completo dos totais da compra.
+Ele consiste em um mercado de compras simples, onde o usuário pode visualizar os produtos disponíveis, selecioná-los e finalizar a compra. O sistema aplica automaticamente um desconto quando o valor mínimo é atingido. Ao concluir o processo, é exibido um recibo detalhado com os itens adquiridos, além de um resumo completo dos totais da compra.
 
 <br>
 
